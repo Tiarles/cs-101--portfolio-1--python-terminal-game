@@ -1,12 +1,5 @@
+from classes import Ship
 
-# ships_dict = {
-# #   No.   Class of ship  Size
-#     "1": ("Carrier    ", 5),
-#     "2": ("Battleship ", 4),
-#     "3": ("Destroyer  ", 3),
-#     "4": ("Submarine  ", 3),
-#     "5": ("Patrol Boat", 2)
-# }
 
 battleship_map_new = """
          A  B  C  D  E  F  G  H  I  J
@@ -52,107 +45,10 @@ all_pos_dict["C2"] = green_text(" 1")
 all_pos_dict["D2"] = green_text(" 1")
 all_pos_dict["E2"] = green_text(" 1")
 
-
-start_pos = "A2"
-ship_num = "1"
-ship_orient = "H"
-
-
-# class Ship:
-#     letters_dict = {
-#         1: 'A', 2: 'B', 3: 'C', 4: 'D',  5: 'E',
-#         6: 'F', 7: 'G', 8: 'H', 9: 'I', 10: 'J'
-#     }
-#     letters_dict_rev = {
-#         'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5,
-#         'F': 6, 'G': 7, 'H': 8, 'I': 9, 'J': 10
-#     }
-
-#     def __init__(self, ship_num, start_pos, ship_orient):
-#         self.col_start_pos_str = start_pos[0]  # A
-#         self.row_start_pos = int(start_pos[1])  # 1
-
-#         self.col_start_pos = letters_dict_rev[start_pos[0]]  
-#         self.name, self.size = ships_dict[ship_num]
-#         self.orientation = ship_orient.upper()
-
-#     def get_all_position(self):
-#         if self.orientation == "V":
-#             return self.get_all_position_vertical()
-#         elif self.orientation == "H":
-#             return self.get_all_position_horizontal()
-#         else:
-#             AttributeError("Orientation is invalid!")
-
-#     def get_all_position_vertical(self):
-#         """Get all the positions fill by the boat if is on the vertical."""
-#         # Calculate end value to check if the ship will overflow the board
-#         row_end_pos = self.row_start_pos + self.size
-
-#         if row_end_pos > 10:
-#             raise ValueError("Cannot fit the ship in the board!")
-
-#         board_positions = []
-
-#         for i in range(self.size):
-#             board_positions.append(f"{self.col_start_pos_str}{(self.row_start_pos + i) % 10}")
-
-#         return board_positions
-
-#     def get_all_position_horizontal(self):
-#         """Get all the positions fill by the boat if is on the horizontal."""
-#         col_end_pos = self.col_start_pos + self.size
-
-#         if col_end_pos > 10:
-#             raise ValueError("Cannot fit the ship in the board!")
-
-#         board_positions = []
-
-#         for i in range(self.size):
-#             board_positions.append(f"{letters_dict[(self.col_start_pos + i) % 10] }{self.row_start_pos}")
-
-#         return board_positions
-
-from classes import Ship
-
-ship1 = Ship(ship_num, start_pos, ship_orient)
+ship1 = Ship("1", "A2", "H")
 print("ship1:", ship1.get_all_position())
 
-
-
-if ship_orient.upper() == "V":
-    board_positions = get_vertical_positions(start_pos, ship_num)
-    print("board_positions:", board_positions)
-
-elif ship_orient.upper() == "H":
-    # ship_name, ship_size = ships_dict[ship_num]
-
-    # col_start_pos_str = start_pos[0]
-    # col_start_pos = letters_dict_rev[col_start_pos_str]
-    # row_start_pos = int(start_pos[1])
-    # # row_end_pos = row_start_pos + ship_size
-    # col_end_pos = col_start_pos + ship_size
-    
-    # if col_end_pos > 10:
-    #     raise ValueError("Cannot fit the ship in the board!")
-
-    # board_positions = []
-
-    # for i in range(ship_size):
-    #     board_positions.append(f"{letters_dict[(col_start_pos + i) % 10] }{row_start_pos}")
-    
-    # board_positions = get_horizontal_positions(start_pos, ship_num)
-    # ship = Ship()
-    # print("board_positions:", board_positions)
-    pass
-else:
-    raise ValueError("Orientation invalid!")
-
-import sys
-sys.exit()
-
-def tmp_fnc(start_pos, ship_num, ship_orient):
-    pass
+#=============================================
 
 # F7 - 2_4 - V
 # Adding boat to the column [F7 - F8 - F9 - F10 (F0)]
@@ -161,11 +57,24 @@ all_pos_dict["F8"] = yellow_text(" 2")
 all_pos_dict["F9"] = yellow_text(" 2")
 all_pos_dict["F0"] = yellow_text(" 2")
 
+ship2 = Ship("2", "F7", "V")
+print("ship2.name", ship2.name)
+print("ship2:", ship2.get_all_position())
+
+#=============================================
+
+
 # C5 - 3_3 - V
 # Adding boat to the column [C5 - C6 - C7]
 all_pos_dict["C5"] = purple_text(" 3")
 all_pos_dict["C6"] = purple_text(" 3")
 all_pos_dict["C7"] = purple_text(" 3")
+
+ship3 = Ship("3", "C5", "V")
+print("ship3.name", ship3.name)
+print("ship3:", ship3.get_all_position())
+
+#=============================================
 
 # H7 - 4_3 - H
 # Adding boat to the column [H7 - I7 - J7]
@@ -173,10 +82,22 @@ all_pos_dict["H7"] = cyan_text(" 4")
 all_pos_dict["I7"] = cyan_text(" 4")
 all_pos_dict["J7"] = cyan_text(" 4")
 
+ship4 = Ship("4", "H7", "H")
+print("ship4.name", ship4.name)
+print("ship4:", ship4.get_all_position())
+
+#=============================================
+
 # I3 - 5_2 - V
 # Adding boat to the column [I3 - I4]
 all_pos_dict["I3"] = lightgrey_text(" 5")
 all_pos_dict["I4"] = lightgrey_text(" 5")
+
+ship5 = Ship("5", "I3", "V")
+print("ship5.name", ship5.name)
+print("ship5:", ship5.get_all_position())
+
+#=============================================
 
 for pos, value in all_pos_dict.items():
     battleship_map = battleship_map.replace(pos, value)
