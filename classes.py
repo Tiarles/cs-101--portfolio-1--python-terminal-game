@@ -22,6 +22,7 @@ class Ship:
 
         self.col_start_pos = self.letters_dict_rev[start_pos[0]]  
         self.name, self.size = self.ships_dict[ship_num]
+        self.id = int(ship_num)
 
         self.orientation = ship_orient.upper()
 

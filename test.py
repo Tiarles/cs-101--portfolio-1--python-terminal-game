@@ -1,7 +1,28 @@
 from classes import Ship
 
 
-battleship_map_new = """
+def get_text_w_color(text, color):
+    if color == "red":
+        return f"\033[31m{text}\033[0m"
+    elif color == "green":
+        return f"\033[92m{text}\033[0m"
+    elif color == "yellow":
+        return f"\033[93m{text}\033[0m"
+    elif color == "purple":
+        return f"\033[95m{text}\033[0m"
+    elif color == "cyan":
+        return f"\033[96m{text}\033[0m"
+    elif color == "lightgrey":
+        return f"\033[97m{text}\033[0m"
+    else:
+        raise AttributeError(f"Color {color} not available!")
+
+
+class Board2:
+    letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+    positions = [f"{l}{i}" for l in letters for i in range(10)]
+    
+    battleship_map_template = """
          A  B  C  D  E  F  G  H  I  J
         ╔═════════════════════════════╗
       1 ║A1|B1|C1|D1|E1|F1|G1|H1|I1|J1║
@@ -15,90 +36,64 @@ battleship_map_new = """
       9 ║A9|B9|C9|D9|E9|F9|G9|H9|I9|J9║
      10 ║A0|B0|C0|D0|E0|F0|G0|H0|I0|J0║
         ╚═════════════════════════════╝
-"""
+    """
 
-red_text       = lambda text: f"\033[31m{text}\033[0m"
-green_text     = lambda text: f"\033[92m{text}\033[0m"
-yellow_text    = lambda text: f"\033[93m{text}\033[00m"
-purple_text    = lambda text: f"\033[95m{text}\033[00m"
-cyan_text      = lambda text: f"\033[96m{text}\033[00m"
-lightgrey_text = lambda text: f"\033[97m{text}\033[00m"
+    def __init__(self):
+        self.map_positions = {pos: "  " for pos in self.positions}
+
+    def add_ship_on_the_board(self, ship):
+        color_by_id = {
+            1: "green",
+            2: "yellow",
+            3: "purple",
+            4: "cyan",
+            5: "lightgrey"
+        }
+
+        for position in ship.get_all_position():
+            self.map_positions[position] = get_text_w_color(f" {ship.id}", color_by_id[ship.id])
 
 
-letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
-# letters_dict = {(value+1): letter for value, letter in enumerate(letters)}
-# letters_dict_rev = {letter: (value+1)  for value, letter in enumerate(letters)}
-# print(letters_dict, "\n")
+board = Board2()
 
-all_pos = [f"{l}{i}" for l in letters for i in range(10)]
-# print(all_pos)
-
-battleship_map = battleship_map_new
-
-all_pos_dict = {pos: "  " for pos in all_pos}
-
-# A2 - 1_5 - H
-# Adding boat to the row [A2 - B2 - C2 - D2 - E2]
-all_pos_dict["A2"] = green_text(" 1")
-all_pos_dict["B2"] = green_text(" 1")
-all_pos_dict["C2"] = green_text(" 1")
-all_pos_dict["D2"] = green_text(" 1")
-all_pos_dict["E2"] = green_text(" 1")
+all_pos_dict = board.map_positions
 
 ship1 = Ship("1", "A2", "H")
 print("ship1:", ship1.get_all_position())
+board.add_ship_on_the_board(ship1)
 
 #=============================================
-
-# F7 - 2_4 - V
-# Adding boat to the column [F7 - F8 - F9 - F10 (F0)]
-all_pos_dict["F7"] = yellow_text(" 2")
-all_pos_dict["F8"] = yellow_text(" 2")
-all_pos_dict["F9"] = yellow_text(" 2")
-all_pos_dict["F0"] = yellow_text(" 2")
 
 ship2 = Ship("2", "F7", "V")
-print("ship2.name", ship2.name)
+print("ship2.id", ship2.id, type(ship2.id))
 print("ship2:", ship2.get_all_position())
+board.add_ship_on_the_board(ship2)
 
 #=============================================
-
-
-# C5 - 3_3 - V
-# Adding boat to the column [C5 - C6 - C7]
-all_pos_dict["C5"] = purple_text(" 3")
-all_pos_dict["C6"] = purple_text(" 3")
-all_pos_dict["C7"] = purple_text(" 3")
 
 ship3 = Ship("3", "C5", "V")
 print("ship3.name", ship3.name)
 print("ship3:", ship3.get_all_position())
+board.add_ship_on_the_board(ship3)
 
 #=============================================
-
-# H7 - 4_3 - H
-# Adding boat to the column [H7 - I7 - J7]
-all_pos_dict["H7"] = cyan_text(" 4")
-all_pos_dict["I7"] = cyan_text(" 4")
-all_pos_dict["J7"] = cyan_text(" 4")
 
 ship4 = Ship("4", "H7", "H")
 print("ship4.name", ship4.name)
 print("ship4:", ship4.get_all_position())
+board.add_ship_on_the_board(ship4)
 
 #=============================================
-
-# I3 - 5_2 - V
-# Adding boat to the column [I3 - I4]
-all_pos_dict["I3"] = lightgrey_text(" 5")
-all_pos_dict["I4"] = lightgrey_text(" 5")
 
 ship5 = Ship("5", "I3", "V")
 print("ship5.name", ship5.name)
 print("ship5:", ship5.get_all_position())
+board.add_ship_on_the_board(ship5)
 
 #=============================================
 
+# print(board.map_positions)
+battleship_map = board.battleship_map_template
 for pos, value in all_pos_dict.items():
     battleship_map = battleship_map.replace(pos, value)
 
