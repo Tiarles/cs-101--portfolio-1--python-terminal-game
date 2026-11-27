@@ -1,5 +1,5 @@
 from classes import Ship, Board
-
+import random
 
 class Game:
     intro = """
@@ -14,9 +14,9 @@ class Game:
 
     main_page_option = None
 
-    def __init__(self):
-        self.player_board = None
-        self.computer_board = None
+    def __init__(self, player_board, computer_board):
+        self.player_board = player_board
+        self.computer_board = computer_board
 
     def start_game(self):
         print(self.intro)
@@ -28,7 +28,7 @@ class Game:
 
         self.main_page_option = option
 
-    def get_start_game_option(self):
+    def set_board_manual(self):
         if self.main_page_option == "1":
             self.setup_player_board()
         elif self.main_page_option == "2":
@@ -40,7 +40,7 @@ class Game:
 
     def setup_player_board(self):
         # List of boats that are still available for placement
-        boats = [1, 2, 3, 4, 5]
+        boats = ["1", "2", "3", "4", "5"]
 
         prev_message = ""
 
@@ -54,13 +54,12 @@ class Game:
             # TODO: Add a blank __init__ for ship and create 
             #   methods to validate this option
             # Check if ship_number entered by the user is valid
-            if int(ship_num) not in boats:
+            if ship_num not in boats:
                 prev_message = f"Warning: Ship number '{ship_num}' invalid, please try again!"
                 continue
-            
-            
+
             start_pos = input("Select starting point (eg. A2): ")
-            
+
             # TODO: Add a blank __init__ for ship and create 
             #   methods to validate this option
             # Check if the start position (column and row) entered by the user is valid
@@ -85,7 +84,7 @@ class Game:
             success = self.player_board.add_ship_on_the_board(ship)
 
             if success:
-                boats.remove(ship.id)
+                boats.remove(ship_num)
                 prev_message = f"{ship} added successfully!"
             else:
                 prev_message = f"Warning: {ship} failed to be added! {ship.get_all_position()}"
@@ -96,42 +95,60 @@ class Game:
     # TODO: Instead of player and computer boards, create ...
     #   add_boards(self, player_board, computer_board)
 
-    def add_player_board(self, player_board: Board):
-        self.player_board = player_board
-    
-    def add_computer_board(self, computer_board: Board):
-        # self.computer_board = computer_board
-        pass
+    # def add_player_board(self, player_board: Board):
+    #     self.player_board = player_board
 
+    # def add_computer_board(self, computer_board: Board):
+    #     self.computer_board = computer_board
 
-game = Game()
+    def set_random_positions(self, board: Board):
+        boat = 1
+        while boat < 5+1:
+            rand_letter = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
+            rand_number = random.choice([f"{num}" for num in range(1, 11)])
+            rand_start_pos = f"{rand_letter}{rand_number}"
+            rand_orientation = random.choice(["H", "V"])
+
+            ship = Ship(f"{boat}", rand_start_pos, rand_orientation)
+
+            success = board.add_ship_on_the_board(ship)
+            if success:
+                boat += 1
+
+    def __repr__(self):
+        message_a = self.player_board.get_board_map()
+        message_b = self.computer_board.get_board_map(hidden=True)
+        return join_messages(message_a, message_b)
+
 player_board = Board()
-game.add_player_board(player_board)
-# game.add_computer_board = computer_board
+computer_board = Board()
 
+game = Game(player_board, computer_board)
+
+
+
+# game.add_player_board(player_board)
+# game.add_computer_board(computer_board)
 
 game.start_game()
-print("Selected option:", game.main_page_option)
-game.get_start_game_option()
+# print("Selected option:", game.main_page_option)
 
-answer = input("The game will start. Are you READY???").upper()
+question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
 
-while answer != "YES":
-    print("Okay, waiting ...")
-    import time
-    time.sleep(5)
-    answer = input("The game will start. Are you READY???").upper()
-    
+while question_is_random.upper() not in ["M", "R"]:
+    print("Warning: Invalid option! Try again.")
+    question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
 
-        ship = Ship(ship_num, start_pos, orientation)
-        success = board.add_ship_on_the_board(ship)
-        # print(ship)
-        if success:
-            boats.remove(ship.id)
-            prev_message = f"{ship} added successfully!"
-        else:
-            prev_message = f"{ship} failed to be added! {ship.get_all_position()}"
+if question_is_random.upper() == "M":
+    game.set_board_manual()
+else:
+    game.set_random_positions(player_board)
+    print(game.player_board)
 
-set_game_start(board)
+input("The game will start. Press 'Enter' key to continue...")
 
+game.set_random_positions(computer_board)
 
+from functions import join_messages
+
+print(game)

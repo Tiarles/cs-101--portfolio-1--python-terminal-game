@@ -156,15 +156,31 @@ class Board:
     def reset_board(self):
         self.map_positions = {pos: "  " for pos in self.positions}
 
+    def get_board_map(self, hidden=False):
+        message = "Current board map                      "
+        battleship_map = self.battleship_map_template
+
+        for pos, value in self.map_positions.items():
+            if hidden:
+                battleship_map = battleship_map.replace(pos, " *")
+            else:
+                battleship_map = battleship_map.replace(pos, value)
+
+        message += battleship_map
+        return message
+
+    
+
     def __repr__(self):
-        message_a = "Current board map                      "
+        # message_a = "Current board map                      "
         # message = "\nCurrent board map"
 
-        battleship_map = self.battleship_map_template
-        for pos, value in self.map_positions.items():
-            battleship_map = battleship_map.replace(pos, value)
+        # battleship_map = self.battleship_map_template
+        # for pos, value in self.map_positions.items():
+            # battleship_map = battleship_map.replace(pos, value)
 
-        message_a += battleship_map        
+        # message_a += battleship_map        
+        message_a = self.get_board_map()
 
         message_b = "Ships list:\nNo | Name        | Size\n"
 
