@@ -66,8 +66,9 @@ class Ship:
         # print("self.row_start_pos:", self.row_start_pos)
         # print("row_end_pos:", row_end_pos)
 
-        if row_end_pos > 10:
-            raise ValueError("Cannot fit the ship in the board!")
+        if self.row_start_pos == 0 or row_end_pos > 10:
+            # raise ValueError("Cannot fit the ship in the board!")
+            return None
 
         board_positions = []
 
@@ -80,8 +81,9 @@ class Ship:
         """Get all the positions fill by the boat if is on the horizontal."""
         col_end_pos = self.col_start_pos + self.size - 1
 
-        if col_end_pos > 10:
-            raise ValueError("Cannot fit the ship in the board!")
+        if self.col_start_pos == 0 or col_end_pos > 10:
+            # raise ValueError("Cannot fit the ship in the board!")
+            return None
 
         board_positions = []
 
@@ -135,6 +137,11 @@ class Board:
             5: "lightgrey"
         }
 
+        # If any positions don't exist, this function fails
+        if ship.get_all_position() is None:
+            return False
+
+        # If a position is already ocuppied, this function fails
         for position in ship.get_all_position():
             if self.map_positions[position] != "  ":
                 return False
