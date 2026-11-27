@@ -10,6 +10,17 @@ ships_dict = {
 }
 
 class Ship:
+    """Stores ships data, like size, name, positions occupied,
+    orientation and methods to comunicate to board where the
+    ship is placed in the battleship map.
+
+    Raises:
+        ValueError: _description_
+        ValueError: _description_
+
+    Returns:
+        _type_: _description_
+    """
     letters_dict = {
         1: 'A', 2: 'B', 3: 'C', 4: 'D',  5: 'E',
         6: 'F', 7: 'G', 8: 'H', 9: 'I',  0: 'J'
@@ -19,13 +30,16 @@ class Ship:
         'F': 6, 'G': 7, 'H': 8, 'I': 9, 'J': 0
     }
 
-    def __init__(self, ship_num, start_pos: str, ship_orient):
-        self.col_start_pos_str = start_pos[0].upper()  # eg. A
+    def __init__(self, ship_num: str, start_pos: str, ship_orient: str):
+        # eg. of start_pos = "A10", "F5", "E9", ...
+        
+        self.col_start_pos_str = start_pos[0].upper()
 
+        # Statement to catch the X10 positions
         if start_pos.endswith("10"):
-            self.row_start_pos = 0  # eg. 1
+            self.row_start_pos = 0
         else:
-            self.row_start_pos = int(start_pos[1])  # eg. 1
+            self.row_start_pos = int(start_pos[1])
 
         self.col_start_pos = self.letters_dict_rev[self.col_start_pos_str]  
         self.name, self.size = ships_dict[ship_num]
@@ -89,7 +103,7 @@ class Board:
     positions = [f"{l}{i}" for l in letters for i in range(10)]
     
     battleship_map_template = """
-         A  B  C  D  E  F  G  H  I  J
+         A  B  C  D  E  F  G  H  I  J  
         ╔═════════════════════════════╗
       1 ║A1|B1|C1|D1|E1|F1|G1|H1|I1|J1║
       2 ║A2|B2|C2|D2|E2|F2|G2|H2|I2|J2║
@@ -101,17 +115,18 @@ class Board:
       8 ║A8|B8|C8|D8|E8|F8|G8|H8|I8|J8║
       9 ║A9|B9|C9|D9|E9|F9|G9|H9|I9|J9║
      10 ║A0|B0|C0|D0|E0|F0|G0|H0|I0|J0║
-        ╚═════════════════════════════╝
-    """
+        ╚═════════════════════════════╝"""
 
     def __init__(self, boats=[]):
+        self.reset_board()
         if not boats:
             self.boats = []
         else:
             self.boats = boats
 
     def add_ship_on_the_board(self, ship):
-        """Returns True if the ship adding can be done succesfully"""
+        """Returns True if the ship adding can be done succesfully,
+        otherwise False."""
         color_by_id = {
             1: "green",
             2: "yellow",
@@ -128,6 +143,7 @@ class Board:
             self.map_positions[position] = get_text_w_color(f" {ship.id}", color_by_id[ship.id])
         
         self.boats.append(ship)
+
         return True
 
     def reset_board(self):

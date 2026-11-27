@@ -23,6 +23,10 @@ class Game:
 
     main_page_option = None
 
+    def __init__(self):
+        self.player_board = None
+        self.computer_board = None
+
     def start_game(self):
         print(self.intro)
 
@@ -35,8 +39,7 @@ class Game:
 
     def get_start_game_option(self):
         if self.main_page_option == "1":
-            # self.setup_board()
-            pass
+            self.setup_player_board()
         elif self.main_page_option == "2":
             pass
         elif self.main_page_option == "3":
@@ -44,13 +47,77 @@ class Game:
             import sys
             sys.exit()
 
-    def setup_board(self):
-        set_game_start(self)
+    def setup_player_board(self):
+        # List of boats that are still available for placement
+        boats = [1, 2, 3, 4, 5]
 
+        prev_message = ""
+
+        while len(boats) > 0:
+            print(self.player_board)
+            print("=======================")
+            print(prev_message)
+
+            ship_num = input(f"Place your ships. Select ship number {boats}: ")
+            
+            # TODO: Add a blank __init__ for ship and create 
+            #   methods to validate this option
+            # Check if ship_number entered by the user is valid
+            if int(ship_num) not in boats:
+                prev_message = f"Warning: Ship number '{ship_num}' invalid, please try again!"
+                continue
+            
+            
+            start_pos = input("Select starting point (eg. A2): ")
+            
+            # TODO: Add a blank __init__ for ship and create 
+            #   methods to validate this option
+            # Check if the start position (column and row) entered by the user is valid
+            if start_pos[0].upper() not in self.player_board.letters:
+                prev_message = f"Warning: Column position '{start_pos[0]}' invalid, please try again!"
+                continue
+
+            if start_pos[1:] not in [f"{i}" for i in range(1, 11)]:
+                prev_message = f"Warning: Row position '{start_pos[1:]}' invalid, please try again!"
+                continue
+
+            orientation = input("Select orientation (H/V): ")
+            
+            # TODO: Add a blank __init__ for ship and create 
+            #   methods to validate this option
+            # Check if the orientation entered by the user is valid
+            if orientation.upper() not in ["H", "V"]:
+                prev_message = f"Warning: Orientation '{orientation}' invalid, please try again!"
+                continue
+
+            ship = Ship(ship_num, start_pos, orientation)
+            success = self.player_board.add_ship_on_the_board(ship)
+
+            if success:
+                boats.remove(ship.id)
+                prev_message = f"{ship} added successfully!"
+            else:
+                prev_message = f"Warning: {ship} failed to be added! {ship.get_all_position()}"
+
+        print("\nFinal player board:")
+        print(self.player_board)
+
+    # TODO: Instead of player and computer boards, create ...
+    #   add_boards(self, player_board, computer_board)
+
+    def add_player_board(self, player_board: Board):
+        self.player_board = player_board
+    
+    def add_computer_board(self, computer_board: Board):
+        # self.computer_board = computer_board
+        pass
 
 
 game = Game()
-board = Board()
+player_board = Board()
+game.add_player_board(player_board)
+# game.add_computer_board = computer_board
+
 
 game.start_game()
 print("Selected option:", game.main_page_option)
