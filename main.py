@@ -1,83 +1,27 @@
-class Board:
+from classes import Ship, Board
+
+# ships_dict = {
+# #   No.   Class of ship  Size
+#     "1": ("Carrier    ", 5),
+#     "2": ("Battleship ", 4),
+#     "3": ("Destroyer  ", 3),
+#     "4": ("Submarine  ", 3),
+#     "5": ("Patrol Boat", 2)
+# }
+
+
+class Game:
     intro = """
-+-+-+-+-+-+-+-+-+-+-+
-|B|a|t|t|l|e|s|h|i|p|
-+-+-+-+-+-+-+-+-+-+-+
+    +-+-+-+-+-+-+-+-+-+-+
+    |B|a|t|t|l|e|s|h|i|p|
+    +-+-+-+-+-+-+-+-+-+-+
 
-[1] Start game
-[2] Help
-[3] Exit
-"""
-    
-    battleship_map_new = """
-         A B C D E F G H I J
-        ╔═══════════════════╗
-      1 ║ │ │ │ │ │ │ │ │ │ ║
-      2 ║ │ │ │ │ │ │ │ │ │ ║
-      3 ║ │ │ │ │ │ │ │ │ │ ║
-      4 ║ │ │ │ │ │ │ │ │ │ ║
-      5 ║ │ │ │ │ │ │ │ │ │ ║
-      6 ║ │ │ │ │ │ │ │ │ │ ║
-      7 ║ │ │ │ │ │ │ │ │ │ ║
-      8 ║ │ │ │ │ │ │ │ │ │ ║
-      9 ║ │ │ │ │ │ │ │ │ │ ║
-     10 ║ │ │ │ │ │ │ │ │ │ ║
-        ╚═══════════════════╝
+    [1] Start game
+    [2] Help
+    [3] Exit
     """
-    # battleship_map_new_2 = """
-    #      A   B   C   D   E   F   G   H   I   J  
-    #    ┌───╦───╦───╦───╦───╦───╦───╦───┬───┬───┐
-    #  1 │ ▲ │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  2 │ X │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  3 │ X │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  4 │ X │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  5 │ X │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  6 │   │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  7 │   │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  8 │   │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    #  9 │   │   │   │   │   │   │   │   │   │   │
-    #    ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-    # 10 │   │   │   │   │   │   │   │   │   │   │
-    #    └───╩───╩───╩───╩───╩───╩───╩───╩───╩───┘
-    # """
 
-    # battleship_map_new_3 = """
-    #      A   B   C   D   E   F   G   H   I   J  
-    #    ┌───╦───╦───╦───╦───╦───╦───╦───╦───╦───┐
-    #  1 ║ ▲ ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  2 ║ X ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  3 ║ X ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  4 ║ X ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  5 ║ X ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  6 ║   ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  7 ║   ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  8 ║   ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    #  9 ║   ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    ╠───╬───╬───╬───╬───╬───╬───╬───╬───╬───┤
-    # 10 ║   ║   ║   ║   ║   ║   ║   ║   ║   ║   ║
-    #    └───╩───╩───╩───╩───╩───╩───╩───╩───╩───┘
-    # """
-    def __init__(self):
-        self.battleship_map = self.battleship_map_new
-
-    def reset_board(self):
-        self.battleship_map = self.battleship_map_new
+    main_page_option = None
 
     def start_game(self):
         print(self.intro)
@@ -87,52 +31,65 @@ class Board:
         while option not in ["1", "2", "3"]:
             option = input(f"Option {option} is invalid! Select another option: ")
 
-        return option
+        self.main_page_option = option
 
-    def show_map(self):
-        print("\nCurrent board map")
-        print(self.battleship_map)
+    def get_start_game_option(self):
+        if self.main_page_option == "1":
+            # self.setup_board()
+            pass
+        elif self.main_page_option == "2":
+            pass
+        elif self.main_page_option == "3":
+            print("Exiting the game. Come around another time!")
+            import sys
+            sys.exit()
 
-    def show_ships_list(self):
-        # Ships to be placed: 
-        ships_dict = {
-        #   No.   Class of ship  Size
-            "1": ("Carrier    ", 5),
-            "2": ("Battleship ", 4),
-            "3": ("Destroyer  ", 3),
-            "4": ("Submarine  ", 3),
-            "5": ("Patrol Boat", 2)
-        }
-
-        print("Ships list:\nNo | Name        | Size")
-
-        for no in ships_dict:
-            name, size = ships_dict[no]
-            print(f"{no}  | {name} | {size}")
+    def setup_board(self):
+        set_game_start(self)
 
 
+
+game = Game()
 board = Board()
-option = board.start_game()
-print("Selected option:", option)
 
-if option == "1":
+game.start_game()
+print("Selected option:", game.main_page_option)
+game.get_start_game_option()
+
+
+def set_game_start(board):
+    # List of boats that are still available for placement
+    boats = [1, 2, 3, 4, 5]
     board.reset_board()
-    board.show_map()
-    board.show_ships_list()
+    prev_message = ""
 
+    while len(boats) > 0:
+        print(board)
+        print("=======================")
+        print(prev_message)
+        # board.show_map()
+        # board.show_ships_list()
+
+        # red_text = lambda text: f"\033[31m{text}\033[0m"
+        # green_text = lambda text: f"\033[92m{text}\033[0m"
+        # def prGreen(s): print("\033[92m {}\033[00m".format(s))
     
+        # print(red_text("Red text"))
+        # print(green_text("Green text"))
 
-    ship_num = input("Place your ships. Select ship number (1-5): ")
-    start_point = input("Select starting point (eg. A2): ")
-    orientation = input("Select orientation (h/v): ")
-    
-    print("ship_num:", ship_num)
-    print("start_point:", start_point)
-    print("orientation:", orientation)
+        ship_num = input(f"Place your ships. Select ship number {boats}: ")
+        start_pos = input("Select starting point (eg. A2): ")
+        orientation = input("Select orientation (H/V): ")
 
+        ship = Ship(ship_num, start_pos, orientation)
+        success = board.add_ship_on_the_board(ship)
+        # print(ship)
+        if success:
+            boats.remove(ship.id)
+            prev_message = f"{ship} added successfully!"
+        else:
+            prev_message = f"{ship} failed to be added! {ship.get_all_position()}"
 
-elif option == "3":
-    print("Exiting the game. Come around another time!")
-    import sys
-    sys.exit()
+set_game_start(board)
+
 

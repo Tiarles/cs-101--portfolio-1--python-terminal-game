@@ -1,32 +1,41 @@
+from functions import join_messages, get_text_w_color
+
+ships_dict = {
+#   No.   Class of ship  Size
+    "1": ("Carrier    ", 5),
+    "2": ("Battleship ", 4),
+    "3": ("Destroyer  ", 3),
+    "4": ("Submarine  ", 3),
+    "5": ("Patrol Boat", 2)
+}
+
 class Ship:
-    ships_dict = {
-    #   No.   Class of ship  Size
-        "1": ("Carrier    ", 5),
-        "2": ("Battleship ", 4),
-        "3": ("Destroyer  ", 3),
-        "4": ("Submarine  ", 3),
-        "5": ("Patrol Boat", 2)
-    }
     letters_dict = {
         1: 'A', 2: 'B', 3: 'C', 4: 'D',  5: 'E',
         6: 'F', 7: 'G', 8: 'H', 9: 'I',  0: 'J'
     }
     letters_dict_rev = {
         'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5,
-        'F': 6, 'G': 7, 'H': 8, 'I': 9, 'J': 10
+        'F': 6, 'G': 7, 'H': 8, 'I': 9, 'J': 0
     }
 
-    def __init__(self, ship_num, start_pos, ship_orient):
-        self.col_start_pos_str = start_pos[0]  # A
-        self.row_start_pos = int(start_pos[1])  # 1
+    def __init__(self, ship_num, start_pos: str, ship_orient):
+        self.col_start_pos_str = start_pos[0].upper()  # eg. A
 
-        self.col_start_pos = self.letters_dict_rev[start_pos[0]]  
-        self.name, self.size = self.ships_dict[ship_num]
+        if start_pos.endswith("10"):
+            self.row_start_pos = 0  # eg. 1
+        else:
+            self.row_start_pos = int(start_pos[1])  # eg. 1
+
+        self.col_start_pos = self.letters_dict_rev[self.col_start_pos_str]  
+        self.name, self.size = ships_dict[ship_num]
         self.id = int(ship_num)
 
         self.orientation = ship_orient.upper()
 
     def get_all_position(self):
+        """Return the board postions on the board dependent 
+        of orientation."""
         if self.orientation == "V":
             return self.get_all_position_vertical()
         elif self.orientation == "H":
@@ -68,3 +77,76 @@ class Ship:
             board_positions.append(f"{col_current_pos}{self.row_start_pos}")
 
         return board_positions
+
+    def __repr__(self):
+        name = self.name.strip()
+        id = self.id
+        return f"\nShip {id} | '{name}'"
+
+
+class Board:
+    letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+    positions = [f"{l}{i}" for l in letters for i in range(10)]
+    
+    battleship_map_template = """
+         A  B  C  D  E  F  G  H  I  J
+        ╔═════════════════════════════╗
+      1 ║A1|B1|C1|D1|E1|F1|G1|H1|I1|J1║
+      2 ║A2|B2|C2|D2|E2|F2|G2|H2|I2|J2║
+      3 ║A3|B3|C3|D3|E3|F3|G3|H3|I3|J3║
+      4 ║A4|B4|C4|D4|E4|F4|G4|H4|I4|J4║
+      5 ║A5|B5|C5|D5|E5|F5|G5|H5|I5|J5║
+      6 ║A6|B6|C6|D6|E6|F6|G6|H6|I6|J6║
+      7 ║A7|B7|C7|D7|E7|F7|G7|H7|I7|J7║
+      8 ║A8|B8|C8|D8|E8|F8|G8|H8|I8|J8║
+      9 ║A9|B9|C9|D9|E9|F9|G9|H9|I9|J9║
+     10 ║A0|B0|C0|D0|E0|F0|G0|H0|I0|J0║
+        ╚═════════════════════════════╝
+    """
+
+    def __init__(self, boats=[]):
+        if not boats:
+            self.boats = []
+        else:
+            self.boats = boats
+
+    def add_ship_on_the_board(self, ship):
+        """Returns True if the ship adding can be done succesfully"""
+        color_by_id = {
+            1: "green",
+            2: "yellow",
+            3: "purple",
+            4: "cyan",
+            5: "lightgrey"
+        }
+
+        for position in ship.get_all_position():
+            if self.map_positions[position] != "  ":
+                return False
+
+        for position in ship.get_all_position():
+            self.map_positions[position] = get_text_w_color(f" {ship.id}", color_by_id[ship.id])
+        
+        self.boats.append(ship)
+        return True
+
+    def reset_board(self):
+        self.map_positions = {pos: "  " for pos in self.positions}
+
+    def __repr__(self):
+        message_a = "Current board map                      "
+        # message = "\nCurrent board map"
+
+        battleship_map = self.battleship_map_template
+        for pos, value in self.map_positions.items():
+            battleship_map = battleship_map.replace(pos, value)
+
+        message_a += battleship_map        
+
+        message_b = "Ships list:\nNo | Name        | Size\n"
+
+        for no in ships_dict:
+            name, size = ships_dict[no]
+            message_b += f"{no}  | {name} | {size}\n"
+
+        return join_messages(message_a, message_b)
