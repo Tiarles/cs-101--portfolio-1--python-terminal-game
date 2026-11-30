@@ -1,4 +1,4 @@
-from functions import join_messages, get_text_w_color
+from functions import join_messages, check_is_position
 
 ships_dict = {
 #   No.   Class of ship  Size
@@ -97,13 +97,13 @@ class Ship:
     def __repr__(self):
         name = self.name.strip()
         id = self.id
-        return f"\nShip {id} | '{name}'"
+        return f"Ship {id} | '{name}'"
 
 
 class Board:
     letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
     positions = [f"{l}{i}" for l in letters for i in range(10)]
-    
+
     battleship_map_template = """
          A  B  C  D  E  F  G  H  I  J  
         ╔═════════════════════════════╗
@@ -119,12 +119,10 @@ class Board:
      10 ║A0|B0|C0|D0|E0|F0|G0|H0|I0|J0║
         ╚═════════════════════════════╝"""
 
-    def __init__(self, boats=[]):
+    def __init__(self):
         self.reset_board()
-        if not boats:
-            self.boats = []
-        else:
-            self.boats = boats
+        self.attacks = {" 1": 0, " 2": 0, " 3": 0, " 4": 0, " 5": 0        }
+        self.boats = []
 
     def add_ship_on_the_board(self, ship):
         """Returns True if the ship adding can be done succesfully,
@@ -147,40 +145,79 @@ class Board:
                 return False
 
         for position in ship.get_all_position():
-            self.map_positions[position] = get_text_w_color(f" {ship.id}", color_by_id[ship.id])
-        
+            self.map_positions[position] = f" {ship.id}"
+
         self.boats.append(ship)
 
         return True
 
     def reset_board(self):
         self.map_positions = {pos: "  " for pos in self.positions}
+        self.map_attacks = {pos: " *" for pos in self.positions}
+
+    def replace_white_spaces_with_water(self):
+        """Replace "  " positions with "~~" for
+        the start batlle board
+        """
+        for pos, value in self.map_positions.items():
+            if value == "  ":
+                self.map_positions[pos] = "~~"
 
     def get_board_map(self, hidden=False):
-        message = "Current board map                      "
+        # message = "    Current board map                  "
+        message = ""
         battleship_map = self.battleship_map_template
 
-        for pos, value in self.map_positions.items():
-            if hidden:
-                battleship_map = battleship_map.replace(pos, " *")
-            else:
-                battleship_map = battleship_map.replace(pos, value)
+        current_map = self.map_attacks if hidden else self.map_positions
+
+        for pos, value in current_map.items():
+            battleship_map = battleship_map.replace(pos, value)
 
         message += battleship_map
         return message
 
-    
+    def check_is_position(self, position):
+        # Shared method used by Game and Board
+        return check_is_position(position)        
+
+    def attack_position(self, position: str, on_hidden=False):
+        if not self.check_is_position(position):
+            print(f"Warning: Position '{position}' invalid!")
+            return False
+
+        position = position.upper()
+        if position.endswith("10"):
+            position = f"{position[0]}0"
+
+        # Get value at the position
+        pos_value = self.map_positions[position]
+        pos_value_attack = self.map_attacks[position]
+
+        # Check if position was attacked already
+        if pos_value_attack in [" X", " +"]:
+            print("Warning: Position already hit! Try again.")
+            return False
+
+        if pos_value != "~~":
+            self.attacks[pos_value] += 1
+            print(self.attacks)
+            attack_char = " +"
+        else:
+            attack_char = " X"
+        
+        print(f"Found at {position}:", pos_value)
+
+        if on_hidden:
+            # print(self.map_positions)
+            self.map_attacks[position] = attack_char
+        else:
+            self.map_positions[position] = attack_char
+
+        return True
 
     def __repr__(self):
-        # message_a = "Current board map                      "
-        # message = "\nCurrent board map"
-
-        # battleship_map = self.battleship_map_template
-        # for pos, value in self.map_positions.items():
-            # battleship_map = battleship_map.replace(pos, value)
-
-        # message_a += battleship_map        
-        message_a = self.get_board_map()
+        message_a = "    Current board map                  "
+        message_a += self.get_board_map()
 
         message_b = "Ships list:\nNo | Name        | Size\n"
 
