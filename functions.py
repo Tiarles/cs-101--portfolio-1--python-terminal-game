@@ -1,18 +1,30 @@
+
 def get_text_w_color(text, color):
-    if color == "red":
-        return f"\033[31m{text}\033[0m"
-    elif color == "green":
-        return f"\033[92m{text}\033[0m"
-    elif color == "yellow":
-        return f"\033[93m{text}\033[0m"
-    elif color == "purple":
-        return f"\033[95m{text}\033[0m"
-    elif color == "cyan":
-        return f"\033[96m{text}\033[0m"
-    elif color == "lightgrey":
-        return f"\033[97m{text}\033[0m"
-    else:
-        raise AttributeError(f"Color {color} not available!")
+    print("DEPRECATED: function get_text_w_color ")
+#     colors = {
+#         "red": "\x1b[31m",
+#         "green": "\x1b[32m",
+#         "blue": "\x1b[34m",
+#         "reset": "\x1b[0m"
+#     }
+#     return f"{colors[color]}{text}{colors['reset']}"
+    # print(f" {colors['Green']}This is red text{colors['Reset']}")
+    # print(f" {colors['Blue']}This is red text{colors['Reset']}")
+
+    # if color == "red":
+    #     return f"\033[31m{text}\033[0m"
+    # elif color == "green":
+    #     return f"\033[92m{text}\033[0m"
+    # elif color == "yellow":
+    #     return f"\033[93m{text}\033[0m"
+    # elif color == "purple":
+    #     return f"\033[95m{text}\033[0m"
+    # elif color == "cyan":
+    #     return f"\033[96m{text}\033[0m"
+    # elif color == "lightgrey":
+    #     return f"\033[97m{text}\033[0m"
+    # else:
+    #     raise AttributeError(f"Color {color} not available!")
 
 
 def join_messages(message_a, message_b, divider="║"):
@@ -73,3 +85,14 @@ No | Name        | Size
 5  | Patrol Boat | 2
     """ 
     print(join_messages(message_a, message_b))
+
+def check_is_position(position):
+    # print(f"position position position: {position}")
+    if position[0].upper() not in ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]:
+        print(f"Warning: Column position '{position[0]}' invalid, please try again!")
+        return False
+    elif position[1:] not in [f"{i}" for i in range(11)]:
+        print(f"Warning: Row position '{position[1:]}' invalid, please try again!")
+        return False
+    else:
+        return True
