@@ -124,28 +124,17 @@ class Game:
                 continue
 
             start_pos = input("Select starting point (eg. A2): ")
-
-            # TODO: Add a blank __init__ for ship and create 
-            #   methods to validate this option
             # Check if the start position (column and row) entered by the user is valid
-            if start_pos[0].upper() not in self.player_board.letters:
-                prev_message = f"Warning: Column position '{start_pos[0]}' invalid, please try again!"
-                continue
-
-            if start_pos[1:] not in [f"{i}" for i in range(1, 11)]:
-                prev_message = f"Warning: Row position '{start_pos[1:]}' invalid, please try again!"
+            if not functions.check_is_position(start_pos):
                 continue
 
             orientation = input("Select orientation (H/V): ")
-            
-            # TODO: Add a blank __init__ for ship and create 
-            #   methods to validate this option
             # Check if the orientation entered by the user is valid
-            if orientation.upper() not in ["H", "V"]:
-                prev_message = f"Warning: Orientation '{orientation}' invalid, please try again!"
+            if not functions.check_is_orientation(orientation):
                 continue
 
             ship = Ship(ship_num, start_pos, orientation)
+            # print("ship:", ship)
             success = self.player_board.add_ship_on_the_board(ship)
 
             if success:
@@ -154,31 +143,19 @@ class Game:
             else:
                 prev_message = f"Warning: {ship} failed to be added! {ship.get_all_position()}"
 
-        print("\nFinal player board:")
-        print(self.player_board)
+        # print("\nFinal player board:")
+        # print(self.player_board)
 
-    # TODO: Instead of player and computer boards, create ...
-    #   add_boards(self, player_board, computer_board)
+    # def check_is_position(self, position):
+    #     # Shared method used by Game and Board
+    #     return check_is_position(position)
 
-    # def add_player_board(self, player_board: Board):
-    #     self.player_board = player_board
-
-    # def add_computer_board(self, computer_board: Board):
-    #     self.computer_board = computer_board
-
-    def set_random_positions(self, board: Board):
-        boat = 1
-        while boat < 5+1:
-            rand_letter = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
-            rand_number = random.choice([f"{num}" for num in range(1, 11)])
-            rand_start_pos = f"{rand_letter}{rand_number}"
-            rand_orientation = random.choice(["H", "V"])
-
-            ship = Ship(f"{boat}", rand_start_pos, rand_orientation)
-
-            success = board.add_ship_on_the_board(ship)
-            if success:
-                boat += 1
+    def check_is_orientation(self, orientation):
+        if orientation.upper() not in ["H", "V"]:
+            print(f"Warning: Orientation '{orientation}' invalid, please try again!")
+            return False
+        else:
+            return True
 
     def __repr__(self):
         message_a = self.player_board.get_board_map()
