@@ -127,13 +127,6 @@ class Board:
     def add_ship_on_the_board(self, ship):
         """Returns True if the ship adding can be done succesfully,
         otherwise False."""
-        color_by_id = {
-            1: "green",
-            2: "yellow",
-            3: "purple",
-            4: "cyan",
-            5: "lightgrey"
-        }
 
         # If any positions don't exist, this function fails
         if ship.get_all_position() is None:
@@ -175,6 +168,22 @@ class Board:
 
         message += battleship_map
         return message
+
+    def set_random_positions(self):
+        import random
+
+        boat = 1
+        while boat < 5+1:
+            rand_letter = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
+            rand_number = random.choice([f"{num}" for num in range(1, 11)])
+            rand_start_pos = f"{rand_letter}{rand_number}"
+            rand_orientation = random.choice(["H", "V"])
+
+            ship = Ship(f"{boat}", rand_start_pos, rand_orientation)
+
+            success = self.add_ship_on_the_board(ship)
+            if success:
+                boat += 1
 
     def check_is_position(self, position):
         # Shared method used by Game and Board
