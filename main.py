@@ -2,7 +2,9 @@ from classes import Ship, Board
 import random
 import functions
 # from functions import join_messages, check_is_position
-from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD, chosen_random, battleship_starts
+from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,\
+    chosen_random, battleship_starts, SCREEN_DIV_SCORE_FORMAT,\
+    SCREEN_PLAYER_DIVISION, SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN
 
 
 class Game:
@@ -65,9 +67,39 @@ class Game:
         input("The game will start. Press 'Enter' key to continue...")
         print("\n")
 
-        # Initial board print
-        print(game.battleship_starts)
-        print(game)
+        # Random player is chosen
+        current_player = random.choice(["Player", "Computer"])
+
+        print(f"Who starts is you, {current_player}!")
+
+        # DEV FOR TESTING WINNING MECHANISM
+        print("DEV DEV DEV DEV DEV")
+        print(game.computer_board)
+        print("DEV DEV DEV DEV DEV")
+
+        while not game.have_winner():
+            if current_player == "Player":
+                print(SCREEN_PLAYER_DIVISION)
+                print(SCREEN_PLAYER_TURN)
+                print(game)
+                success = False
+                while not success:
+                    attack_pos = input("Enter a position to attack: ")
+                    success = computer_board.attack_position(attack_pos, on_hidden=True)
+                # print(game)
+                current_player = "Computer"
+            else:
+                print(SCREEN_PLAYER_DIVISION)
+                print(SCREEN_COMPUTER_TURN)
+                print(game)
+                success = False
+                while not success:
+                    attack_pos = random.choice(Board.positions)
+                    success = player_board.attack_position(attack_pos)
+                
+
+                current_player = "Player"
+
 
     def ask_and_validate_main_option_menu(self):
         """Question asked to the user for input.
@@ -130,7 +162,7 @@ class Game:
 
             orientation = input("Select orientation (H/V): ")
             # Check if the orientation entered by the user is valid
-            if not functions.check_is_orientation(orientation):
+            if not self.check_is_orientation(orientation):
                 continue
 
             ship = Ship(ship_num, start_pos, orientation)
@@ -158,39 +190,25 @@ class Game:
             return True
 
     def __repr__(self):
-        message_a = self.player_board.get_board_map()
-        message_b = self.computer_board.get_board_map(hidden=True)
-        return join_messages(message_a, message_b)
+        message_a = "    Player board                  "
+        message_a += self.player_board.get_board_map()
+        message_b = "    Computer board                "
+        message_b += self.computer_board.get_board_map(hidden=True)
+        message_c = SCREEN_DIV_SCORE_FORMAT.format(
+            p1=self.player_board.attacks[" 1"], c1=self.computer_board.attacks[" 1"],
+            p2=self.player_board.attacks[" 2"], c2=self.computer_board.attacks[" 2"],
+            p3=self.player_board.attacks[" 3"], c3=self.computer_board.attacks[" 3"],
+            p4=self.player_board.attacks[" 4"], c4=self.computer_board.attacks[" 4"],
+            p5=self.player_board.attacks[" 5"], c5=self.computer_board.attacks[" 5"]
+        )
+        message_ab = functions.join_messages(message_a, message_b, divider="")        
+        return functions.join_messages(message_ab, message_c)
 
+
+# MAIN PROGRAM
 player_board = Board()
 computer_board = Board()
 
 game = Game(player_board, computer_board)
 
-
-
-# game.add_player_board(player_board)
-# game.add_computer_board(computer_board)
-
-game.start_game()
-# print("Selected option:", game.main_page_option)
-
-question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
-
-while question_is_random.upper() not in ["M", "R"]:
-    print("Warning: Invalid option! Try again.")
-    question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
-
-if question_is_random.upper() == "M":
-    game.set_board_manual()
-else:
-    game.set_random_positions(player_board)
-    print(game.player_board)
-
-input("The game will start. Press 'Enter' key to continue...")
-
-game.set_random_positions(computer_board)
-
-from functions import join_messages
-
-print(game)
+game.run()
