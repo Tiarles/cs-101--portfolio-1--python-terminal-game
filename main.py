@@ -1,25 +1,19 @@
 from classes import Ship, Board
 import random
 import functions
-# from functions import join_messages, check_is_position
+
 from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,\
-    chosen_random, battleship_starts, SCREEN_DIV_SCORE_FORMAT,\
+    SCREEN_CHOSEN_RANDOM, SCREEN_BATTLESHIP_START, SCREEN_DIV_SCORE_FORMAT,\
     SCREEN_PLAYER_DIVISION, SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN
 
 
 class Game:
-    # TODO: keeping texts here for now,
-    # maybe will add an extra method for the
-    # game texts.
-    # intro = intro
-    chosen_random = chosen_random
-    battleship_starts = battleship_starts
-
     main_page_option = None
 
-    def __init__(self, player_board, computer_board):
-        self.player_board = player_board
-        self.computer_board = computer_board
+    def __init__(self):
+        self.player_board = Board("Player")
+        self.computer_board = Board("Computer")
+        self.winner = None
 
     def run(self):
         self.start_game()
@@ -56,26 +50,27 @@ class Game:
         ### Start of the battle (WIP)
         
         # Random positions for the computer
-        computer_board.set_random_positions()
+        self.computer_board.set_random_positions()
 
         self.player_board.replace_white_spaces_with_water()
         self.computer_board.replace_white_spaces_with_water()
 
         print("\nFinal player board:")
-        print(player_board)
+        print(self.player_board)
 
         input("The game will start. Press 'Enter' key to continue...")
         print("\n")
 
         # Random player is chosen
-        current_player = random.choice(["Player", "Computer"])
-
-        print(f"Who starts is you, {current_player}!")
+        current_player = "Player"
+        print(f"Who starts is you!")
 
         # DEV FOR TESTING WINNING MECHANISM
         print("DEV DEV DEV DEV DEV")
         print(game.computer_board)
         print("DEV DEV DEV DEV DEV")
+
+        print(SCREEN_BATTLESHIP_START)
 
         while not game.have_winner():
             if current_player == "Player":
@@ -85,21 +80,21 @@ class Game:
                 success = False
                 while not success:
                     attack_pos = input("Enter a position to attack: ")
-                    success = computer_board.attack_position(attack_pos, on_hidden=True)
-                # print(game)
+                    success = self.computer_board.attack_position(attack_pos, current_player)
                 current_player = "Computer"
             else:
                 print(SCREEN_PLAYER_DIVISION)
                 print(SCREEN_COMPUTER_TURN)
-                print(game)
+                # print(game)
                 success = False
                 while not success:
                     attack_pos = random.choice(Board.positions)
-                    success = player_board.attack_position(attack_pos)
-                
-
+                    success = self.player_board.attack_position(attack_pos, current_player)
                 current_player = "Player"
 
+        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+        print(f"And the winner is {self.winner}. Congratulations!")
+        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
 
     def ask_and_validate_main_option_menu(self):
         """Question asked to the user for input.
@@ -175,19 +170,34 @@ class Game:
             else:
                 prev_message = f"Warning: {ship} failed to be added! {ship.get_all_position()}"
 
-        # print("\nFinal player board:")
-        # print(self.player_board)
-
-    # def check_is_position(self, position):
-    #     # Shared method used by Game and Board
-    #     return check_is_position(position)
-
     def check_is_orientation(self, orientation):
         if orientation.upper() not in ["H", "V"]:
             print(f"Warning: Orientation '{orientation}' invalid, please try again!")
             return False
         else:
             return True
+
+    def have_winner(self):
+        player_lost = \
+            self.player_board.attacks[" 1"] == 5 and \
+            self.player_board.attacks[" 2"] == 4 and \
+            self.player_board.attacks[" 3"] == 3 and \
+            self.player_board.attacks[" 4"] == 3 and \
+            self.player_board.attacks[" 5"] == 2
+        
+        computer_lost = \
+            self.computer_board.attacks[" 1"] == 5 and \
+            self.computer_board.attacks[" 2"] == 4 and \
+            self.computer_board.attacks[" 3"] == 3 and \
+            self.computer_board.attacks[" 4"] == 3 and \
+            self.computer_board.attacks[" 5"] == 2
+
+        if computer_lost:
+            self.winner = self.player_board.name
+        elif player_lost:
+            self.winner = self.computer_board.name
+
+        return player_lost or computer_lost
 
     def __repr__(self):
         message_a = "    Player board                  "
@@ -206,9 +216,6 @@ class Game:
 
 
 # MAIN PROGRAM
-player_board = Board()
-computer_board = Board()
 
-game = Game(player_board, computer_board)
-
+game = Game()
 game.run()
