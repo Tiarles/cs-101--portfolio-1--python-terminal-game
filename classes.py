@@ -107,10 +107,11 @@ class Board:
 
     battleship_map_template = SCREEN_BOARD_FORMAT
 
-    def __init__(self):
+    def __init__(self, name):
         self.reset_board()
-        self.attacks = {" 1": 0, " 2": 0, " 3": 0, " 4": 0, " 5": 0        }
+        self.attacks = {" 1": 0, " 2": 0, " 3": 0, " 4": 0, " 5": 0}
         self.boats = []
+        self.name = name
 
     def add_ship_on_the_board(self, ship):
         """Returns True if the ship adding can be done succesfully,
@@ -134,7 +135,6 @@ class Board:
 
     def reset_board(self):
         self.map_positions = {pos: "  " for pos in self.positions}
-        self.map_attacks = {pos: " *" for pos in self.positions}
 
     def replace_white_spaces_with_water(self):
         """Replace "  " positions with "~~" for
@@ -174,12 +174,8 @@ class Board:
             if success:
                 boat += 1
 
-    def check_is_position(self, position):
-        # Shared method used by Game and Board
-        return check_is_position(position)        
-
-    def attack_position(self, position: str, on_hidden=False):
-        if not self.check_is_position(position):
+    def attack_position(self, position, player):
+        if not functions.check_is_position(position):
             print(f"Warning: Position '{position}' invalid!")
             return False
 
@@ -197,17 +193,14 @@ class Board:
 
         if pos_value not in[" X", " +", "~~"] :
             self.attacks[pos_value] += 1
-            print(self.attacks)
             attack_char = " +"
         else:
             attack_char = " X"
-        
-        print(f"Found at {position}:", pos_value)
 
-        if on_hidden:
-            # print(self.map_positions)
-            self.map_attacks[position] = attack_char
-        else:
+        print( "+-+-+-+-+-+-+-+-+-+-+-+-+-")
+        print(f"'{player}' hit at {position}:", pos_value)
+        print( "+-+-+-+-+-+-+-+-+-+-+-+-+-")
+
         self.map_positions[position] = attack_char
 
         return True
