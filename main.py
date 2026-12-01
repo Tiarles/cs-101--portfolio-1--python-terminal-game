@@ -5,7 +5,8 @@ import functions
 
 from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,\
     SCREEN_CHOSEN_RANDOM, SCREEN_BATTLESHIP_START, SCREEN_DIV_SCORE_FORMAT,\
-    SCREEN_PLAYER_DIVISION, SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN
+    SCREEN_PLAYER_DIVISION, SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN,\
+    SCREEN_DIV_THE_WINNER, SCREEN_DIV_PLAYER, SCREEN_DIV_COMPUTER
 
 
 class Game:
@@ -38,7 +39,6 @@ class Game:
                 else:
                     self.player_board.set_random_positions()
                     print(SCREEN_CHOSEN_RANDOM)
-                    print(game.player_board)
             elif main_page_option == "2":
                 print("Help Documentation")
                 print("\n\n")
@@ -47,7 +47,7 @@ class Game:
                 sys.exit()
 
     def start_battle(self):
-        ### Start of the battle (WIP)
+        """Looping that runs until the game have a winner."""
 
         # Random positions for the computer
         self.computer_board.set_random_positions()
@@ -71,36 +71,41 @@ class Game:
         print("DEV DEV DEV DEV DEV")
 
         print(SCREEN_BATTLESHIP_START)
-
+        round_num = 0
         while not game.have_winner():
             if current_player == "Player":
                 print(SCREEN_PLAYER_DIVISION)
+                print(f"Round: {round_num}")
                 print(SCREEN_PLAYER_TURN)
                 print(game)
                 success = False
                 while not success:
                     attack_pos = input("Enter a position to attack: ")
                     success = self.computer_board.attack_position(attack_pos, current_player)
+                round_num += 1
                 current_player = "Computer"
             else:
-                print(SCREEN_PLAYER_DIVISION)
                 print(SCREEN_COMPUTER_TURN)
-                # print(game)
                 success = False
                 while not success:
                     attack_pos = random.choice(Board.positions)
                     success = self.player_board.attack_position(attack_pos, current_player)
+                round_num += 1                    
                 current_player = "Player"
 
-        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-        print(f"And the winner is {self.winner}. Congratulations!")
-        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+        print(SCREEN_PLAYER_DIVISION)
+        print(SCREEN_DIV_THE_WINNER)
+
+        if self.winner == "Player":
+            print(SCREEN_DIV_PLAYER)
+        else:
+            print(SCREEN_DIV_COMPUTER)
 
     def ask_and_validate_main_option_menu(self):
         """Question asked to the user for input.
         After the TEXT_INTRO:
             "Select option: "
-        
+
         Returns:
             string: Option selected by the user:
                 "1" - Start Game

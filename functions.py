@@ -53,7 +53,9 @@ if __name__ == "__main__":
     print(join_messages(message_a, message_b))
 
 def check_is_position(position):
-    # print(f"position position position: {position}")
+    if position == "":
+        print(f"Warning: Column position '{position}' invalid, please try again!")
+        return False
     if position[0].upper() not in ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]:
         print(f"Warning: Column position '{position[0]}' invalid, please try again!")
         return False
