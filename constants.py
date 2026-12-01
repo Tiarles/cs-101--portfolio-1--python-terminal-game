@@ -139,9 +139,9 @@ SCREEN_HELP = """
         This is a brief documentation about how to play the game and what the 
     symbols mean. At the beginning, the user can select to place the board 
     manually or randomly.
-        If 'manual' is selected, the user needs to input the ship to be placed, the start
-    position and the orientation of the ship. The initial board has the positions 
-    indications to easier the placement.
+        If 'manual' is selected, the user needs to input the ship to be placed (1 to 5), the start
+    position (eg. A7, I9, E10) and the orientation (H or V) of the ship. The
+    initial board has the positions indications to easier the placement.
         After setting the board the game starts, it ends until one of the players
     destroy all the ships of the other one.
     
