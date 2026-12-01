@@ -1,7 +1,17 @@
+"""Stores the classes Ship, Board, and Game.
+Game makes instances of Board class,
+Board class makes instances of Ship class."""
 import sys
 import random
 import functions
-from constants import *
+from constants import (SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,
+    SCREEN_CHOSEN_RANDOM, SCREEN_BATTLESHIP_START,
+    SCREEN_DIV_SCORE_FORMAT, SCREEN_BOARD_FORMAT,
+    SCREEN_PLAYER_DIVISION, SCREEN_DIV_ROUND_FMT,
+    SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN,
+    SCREEN_DIV_THE_WINNER, SCREEN_DIV_PLAYER,
+    SCREEN_DIV_COMPUTER, SCREEN_HELP
+)
 
 ships_dict = {
 #   No.   Class of ship  Size
@@ -46,12 +56,11 @@ class Ship:
         """Return the board postions on the board dependent 
         of orientation."""
         if self.orientation == "V":
-            return self.get_all_position_vertical()
-        elif self.orientation == "H":
-            return self.get_all_position_horizontal()
-        else:
-            AttributeError("Orientation is invalid!")
+            positions = self.get_all_position_vertical()
+        else:  # self.orientation == "H":
+            positions = self.get_all_position_horizontal()
 
+        return positions
     def get_all_position_vertical(self):
         """Get all the positions fill by the boat if is on the vertical."""
         # Calculate end value to check if the ship will overflow the board
@@ -89,6 +98,8 @@ class Ship:
 
 
 class Board:
+    """Implements the methods for adding ships and other board
+    manipulations for a single player."""
     letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
     positions = [f"{l}{i}" for l in letters for i in range(10)]
 
@@ -121,6 +132,7 @@ class Board:
         return True
 
     def reset_board(self):
+        """Clear all the board positions."""
         self.map_positions = {pos: "  " for pos in self.positions}
 
     def replace_white_spaces_with_water(self):
@@ -132,7 +144,8 @@ class Board:
                 self.map_positions[pos] = "~~"
 
     def get_board_map(self, hidden=False):
-        # message = "    Current board map                  "
+        """Function created for the Game class printing, to join the
+        two boards together ('Player' and 'Computer')."""
         message = ""
         battleship_map = self.battleship_map_template
 
@@ -146,6 +159,8 @@ class Board:
         return message
 
     def set_random_positions(self):
+        """Used to set the ships on board for the 'Computer', and
+        'Player' when random placement is chosen."""
         boat = 1
         while boat < 5+1:
             rand_letter = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
@@ -160,6 +175,8 @@ class Board:
                 boat += 1
 
     def attack_position(self, position, player):
+        """During battle this method checks the input, the board,
+        and update the board."""
         if not functions.check_is_position(position):
             print(f"Warning: Position '{position}' invalid!")
             return False
@@ -204,6 +221,8 @@ class Board:
 
 
 class Game:
+    """Battleship class, most of the screen print, user inputs and
+    the game steps are implemented in this class."""
     main_page_option = None
 
     def __init__(self):
@@ -212,6 +231,7 @@ class Game:
         self.winner = None
 
     def run(self):
+        """Method the calls the game sections start and battle."""
         self.start_game()
         self.start_battle()
 
@@ -278,7 +298,7 @@ class Game:
                 while not success:
                     attack_pos = random.choice(Board.positions)
                     success = self.player_board.attack_position(attack_pos, current_player)
-                round_num += 1                    
+                round_num += 1
                 current_player = "Player"
 
         print(SCREEN_PLAYER_DIVISION)
@@ -326,6 +346,8 @@ class Game:
         return question_is_random
 
     def ask_manual_board_setup(self):
+        """When manual placement is chosen by the 'Player' this 
+        method calls the user inputs for adding the Ships on the Board."""
         # List of boats that are still available for placement
         boats = ["1", "2", "3", "4", "5"]
 
@@ -364,13 +386,15 @@ class Game:
                 prev_message = f"Warning: {ship} failed to be added! {ship.get_all_position()}"
 
     def check_is_orientation(self, orientation):
+        """Check if orientation entered by the user is valid."""
         if orientation.upper() not in ["H", "V"]:
             print(f"Warning: Orientation '{orientation}' invalid, please try again!")
             return False
-        else:
-            return True
+
+        return True
 
     def have_winner(self):
+        """Method used to finish the game, returns True when all the ships are destroyed."""
         player_lost = \
             self.player_board.attacks[" 1"] == 5 and \
             self.player_board.attacks[" 2"] == 4 and \
