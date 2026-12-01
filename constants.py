@@ -9,7 +9,7 @@ SCREEN_INTRO = """
     The 1990 Milton Bradley version!
 
     [1] Start game
-    [2] Help (WIP.)
+    [2] Help
     [3] Exit
 """
 
@@ -128,4 +128,37 @@ SCREEN_DIV_COMPUTER = """
     ██║      ██║   ██║██║ ██║ ██║██║   ██║██║   ██║  ██║    ██╔═════╝██╔═╝    
     ╚═██████╗╚═████╔═╝██║ ██║ ██║██████╔═╝╚═██████║  ╚═████╗╚═██████╗██║      
       ╚═════╝  ╚═══╝  ╚═╝ ╚═╝ ╚═╝██╔═══╝    ╚═════╝    ╚═══╝  ╚═════╝╚═╝      
+"""
+
+SCREEN_HELP = """
+    Help Documentation:
+    ===================
+
+    Intro
+    -----
+        This is a brief documentation about how to play the game and what the 
+    symbols mean. At the beginning, the user can select to place the board 
+    manually or randomly.
+        If 'manual' is selected, the user needs to input the ship to be placed, the start
+    position and the orientation of the ship. The initial board has the positions 
+    indications to easier the placement.
+        After setting the board the game starts, it ends until one of the players
+    destroy all the ships of the other one.
+    
+    Board symbols
+    -------------
+        The table below shows the different board symbols and their meaning:
+        
+        Symbol | Description
+        -------+-----------------------------------------------------
+            1  | Ship 'Carrier', shown only on the 'Player' board.
+            2  | Ship 'Battleship', shown only on the 'Player' board.
+            3  | Ship 'Destroyer', shown only on the 'Player' board.
+            4  | Ship 'Submarine', shown only on the 'Player' board.
+            5  | Ship 'Patrol Boat', shown only on the 'Player' board.
+            .  | Position hidden on Computer board, available to the
+               |     'Player' to choose.
+            ~~ | Water.
+            X  | Played position that hit the "water".
+            +  | Played position that hit a Ship.
 """
