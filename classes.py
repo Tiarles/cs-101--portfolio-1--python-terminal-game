@@ -215,4 +215,3 @@ class Board:
             message_b += f"{num}  | {name} | {size}\n"
 
         return functions.join_messages(message_a, message_b)
-

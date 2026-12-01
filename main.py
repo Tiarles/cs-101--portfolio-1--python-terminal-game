@@ -6,7 +6,8 @@ import functions
 from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,\
     SCREEN_CHOSEN_RANDOM, SCREEN_BATTLESHIP_START, SCREEN_DIV_SCORE_FORMAT,\
     SCREEN_PLAYER_DIVISION, SCREEN_PLAYER_TURN, SCREEN_COMPUTER_TURN,\
-    SCREEN_DIV_THE_WINNER, SCREEN_DIV_PLAYER, SCREEN_DIV_COMPUTER
+    SCREEN_DIV_THE_WINNER, SCREEN_DIV_PLAYER, SCREEN_DIV_COMPUTER,\
+    SCREEN_DIV_ROUND_FMT
 
 
 class Game:
@@ -65,17 +66,12 @@ class Game:
         current_player = "Player"
         print("Who starts is you!")
 
-        # DEV FOR TESTING WINNING MECHANISM
-        print("DEV DEV DEV DEV DEV")
-        print(game.computer_board)
-        print("DEV DEV DEV DEV DEV")
-
         print(SCREEN_BATTLESHIP_START)
-        round_num = 0
+        round_num = 1
         while not game.have_winner():
             if current_player == "Player":
                 print(SCREEN_PLAYER_DIVISION)
-                print(f"Round: {round_num}")
+                print(SCREEN_DIV_ROUND_FMT.format(round_num=round_num))
                 print(SCREEN_PLAYER_TURN)
                 print(game)
                 success = False
@@ -221,6 +217,5 @@ class Game:
 
 
 # MAIN PROGRAM
-
 game = Game()
 game.run()
