@@ -1,0 +1,8 @@
+Destroyed fleet:
+__________________________________
+Ship           | Player | Computer
+1 - Carrier    |  {p1}/5   | {c1}/5
+2 - Battleship |  {p2}/4   | {c2}/4
+3 - Destroyer  |  {p3}/3   | {c3}/3
+4 - Submarine  |  {p4}/3   | {c4}/3
+5 - Patrol     |  {p5}/2   | {c5}/2
