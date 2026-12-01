@@ -1,3 +1,4 @@
+import random
 import functions
 from constants import SCREEN_BOARD_FORMAT
 
@@ -33,7 +34,7 @@ class Ship:
 
     def __init__(self, ship_num: str, start_pos: str, ship_orient: str):
         # eg. of start_pos = "A10", "F5", "E9", ...
-        
+
         self.col_start_pos_str = start_pos[0].upper()
 
         # Statement to catch the X10 positions
@@ -42,7 +43,7 @@ class Ship:
         else:
             self.row_start_pos = int(start_pos[1])
 
-        self.col_start_pos = self.letters_dict_rev[self.col_start_pos_str]  
+        self.col_start_pos = self.letters_dict_rev[self.col_start_pos_str]
         self.name, self.size = ships_dict[ship_num]
         self.id = int(ship_num)
 
@@ -97,8 +98,8 @@ class Ship:
 
     def __repr__(self):
         name = self.name.strip()
-        id = self.id
-        return f"Ship {id} | '{name}'"
+
+        return f"Ship {self.id} | '{name}'"
 
 
 class Board:
@@ -159,8 +160,6 @@ class Board:
         return message
 
     def set_random_positions(self):
-        import random
-
         boat = 1
         while boat < 5+1:
             rand_letter = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
@@ -211,8 +210,9 @@ class Board:
 
         message_b = "Ships list:\nNo | Name        | Size\n"
 
-        for no in ships_dict:
-            name, size = ships_dict[no]
-            message_b += f"{no}  | {name} | {size}\n"
+        for num, ship_data in ships_dict.items():
+            name, size = ship_data
+            message_b += f"{num}  | {name} | {size}\n"
 
         return functions.join_messages(message_a, message_b)
+

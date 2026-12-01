@@ -1,5 +1,6 @@
-from classes import Ship, Board
+import sys
 import random
+from classes import Ship, Board
 import functions
 
 from constants import SCREEN_INTRO, SCREEN_SET_YOUR_BOARD,\
@@ -22,7 +23,7 @@ class Game:
     def start_game(self):
         """Welcome page, select the start the game, and set the board."""
         main_page_option = None
-        
+
         while main_page_option not in ["1", "3"]:  # Help ("2") calls back the main menu
             # First screen: Main Page (Menu options: 1 Start Game, 2 Help, and 3 Exit)
             print(SCREEN_INTRO)
@@ -35,20 +36,19 @@ class Game:
                     print(SCREEN_SET_YOUR_BOARD)
                     game.ask_manual_board_setup()
                 else:
-                    player_board.set_random_positions()
-                    print(game.chosen_random)
+                    self.player_board.set_random_positions()
+                    print(SCREEN_CHOSEN_RANDOM)
                     print(game.player_board)
             elif main_page_option == "2":
                 print("Help Documentation")
                 print("\n\n")
             else: # main_page_option == "3":
                 print("Exiting the game. Come around another time!")
-                import sys
                 sys.exit()
 
     def start_battle(self):
         ### Start of the battle (WIP)
-        
+
         # Random positions for the computer
         self.computer_board.set_random_positions()
 
@@ -63,7 +63,7 @@ class Game:
 
         # Random player is chosen
         current_player = "Player"
-        print(f"Who starts is you!")
+        print("Who starts is you!")
 
         # DEV FOR TESTING WINNING MECHANISM
         print("DEV DEV DEV DEV DEV")
@@ -126,7 +126,7 @@ class Game:
                 
         """
         question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
-                
+
         while question_is_random.upper() not in ["M", "R"]:
             print("Warning: Invalid option! Try again.")
             question_is_random = input("Place ships manually or randomly? (m/r) ").upper()
@@ -184,7 +184,7 @@ class Game:
             self.player_board.attacks[" 3"] == 3 and \
             self.player_board.attacks[" 4"] == 3 and \
             self.player_board.attacks[" 5"] == 2
-        
+
         computer_lost = \
             self.computer_board.attacks[" 1"] == 5 and \
             self.computer_board.attacks[" 2"] == 4 and \
@@ -211,7 +211,7 @@ class Game:
             p4=self.player_board.attacks[" 4"], c4=self.computer_board.attacks[" 4"],
             p5=self.player_board.attacks[" 5"], c5=self.computer_board.attacks[" 5"]
         )
-        message_ab = functions.join_messages(message_a, message_b, divider="")        
+        message_ab = functions.join_messages(message_a, message_b, divider="")
         return functions.join_messages(message_ab, message_c)
 
 
