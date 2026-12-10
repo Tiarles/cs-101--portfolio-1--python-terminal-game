@@ -281,6 +281,8 @@ class Game:
         print(SCREEN_BATTLESHIP_START)
         round_num = 1
         while not self.have_winner():
+        # self.winner = "Player"
+        # while not True:
             if current_player == "Player":
                 print(SCREEN_PLAYER_DIVISION)
                 print(SCREEN_DIV_ROUND_FMT.format(round_num=round_num))
@@ -298,7 +300,6 @@ class Game:
                 while not success:
                     attack_pos = random.choice(Board.positions)
                     success = self.player_board.attack_position(attack_pos, current_player)
-                round_num += 1
                 current_player = "Player"
 
         print(SCREEN_PLAYER_DIVISION)
